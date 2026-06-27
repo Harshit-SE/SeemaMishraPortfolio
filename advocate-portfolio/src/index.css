@@ -1,0 +1,71 @@
+/* ------------------------------------------------------------------
+   GLOBAL STYLESHEET
+   ------------------------------------------------------------------
+   Tailwind v4 works differently from v3: instead of a separate
+   tailwind.config.js, the design tokens (colors, fonts, etc.) are
+   declared right here in CSS, inside an `@theme` block. Tailwind reads
+   this block and automatically generates matching utility classes —
+   e.g. defining --color-primary below gives you `bg-primary`,
+   `text-primary`, `border-primary` for free, with full IntelliSense.
+   This keeps the *design system* and the *styling* in one place.
+------------------------------------------------------------------- */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---- Color palette (from the project brief) ----
+     We name tokens by their ROLE ("primary", "accent"), not their hue
+     ("navy", "blue"). If the advocate ever wants a different shade of
+     blue, we change one line here and the whole site updates — nothing
+     in the components needs to know the literal hex value. */
+  --color-primary: #0F172A;     /* deep navy — headings, nav, footer */
+  --color-accent: #1E40AF;      /* royal blue — buttons, links, highlights */
+  --color-surface: #F8FAFC;     /* light slate background for alternating sections */
+  --color-body-text: #334155;   /* slate gray — all paragraph copy */
+
+  /* ---- Typography ----
+     Two type "roles": a display serif for headings (gives the
+     trustworthy, traditional law-firm feel) and a clean sans-serif for
+     body copy (keeps long paragraphs easy to read). We never mix more
+     than these two families anywhere on the site. */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* ---- Shadows ----
+     The brief asks for "minimal shadows" — soft and barely-there,
+     never the heavy drop-shadows you see on flashy SaaS landing pages. */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.05);
+}
+
+/* ------------------------------------------------------------------
+   BASE LAYER
+   ------------------------------------------------------------------
+   `@layer base` styles apply globally, the same way a plain CSS reset
+   would. We keep this section small on purpose — Tailwind's utility
+   classes should do most of the work in individual components. */
+@layer base {
+  html {
+    /* Smooth scrolling lets the navbar's "jump to section" links glide
+       instead of snapping instantly — a small, professional touch. */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-body-text;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Accessibility requirement: every focusable element (links, buttons,
+     form fields) must show a CLEARLY VISIBLE focus ring when a person
+     is tabbing through the page with a keyboard, instead of the
+     browser's default (often invisible on dark backgrounds) outline. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
